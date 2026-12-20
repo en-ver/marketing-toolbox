@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling==1.32.4"]
+requires = ["hatchling==1.33.0"]
 build-backend = "hatchling.build"
 
 [tool.uv.workspace]
@@ -7,7 +7,7 @@ members = ["packaging/*"]
 
 [project]
 name = "marketing-toolbox"
-version = "0.6.0"
+version = "0.7.0"
 description = "Command-line tools for Google Analytics 4 and Google Tag Manager."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -16,12 +16,12 @@ license-files = ["LICENSE"]
 dependencies = [
     "google-analytics-admin==0.30.2",
     "google-analytics-data==0.23.3",
-    "google-api-python-client==2.201.0",
-    "google-auth[requests]==2.60.0",
-    "google-auth-oauthlib==1.5.0",
+    "google-api-python-client==2.204.1",
+    "google-auth[requests]==2.63.7",
+    "google-auth-oauthlib==1.6.0",
     "jsonschema==4.26.0",
     "keyring==25.7.0",
-    "typer==0.27.3",
+    "typer==0.29.5",
 ]
 
 [project.scripts]
@@ -71,12 +71,12 @@ disable_error_code = ["func-returns-value"]
 
 [dependency-groups]
 build = [
-    "hatchling==1.32.4",
+    "hatchling==1.33.0",
 ]
 dev = [
-    "mypy==2.4.0",
-    "pytest==9.1.1",
-    "pyyaml==6.0.3",
-    "ruff==0.16.10",
+    "mypy==2.5.0",
+    "pytest==9.2.0",
+    "pyyaml==6.0.5",
+    "ruff==0.17.8",
     "types-protobuf>=7.34.1.20260518",
 ]

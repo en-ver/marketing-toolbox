@@ -52,6 +52,15 @@ Tag-tree links and per-release evidence destinations remain here. The untagged 0
 Its former initial-source-commit footer destination remains in its accepted release metadata below.
 No user behavior or required action is relocated solely to audit.
 
+## 0.7.0
+
+The date 2026-12-20 is the local preparation date, not a tag or publication date.
+The comparison starts after `v0.6.0` and ends at the source prepared for `v0.7.0`.
+Both records affect `marketing-toolbox`, `ga4datactl`, `ga4adminctl`, and `gtmctl`.
+
+- `release-0-7-0` / `0-7-0-cli-validation` (shared, first): confirmed change to diagnostic prose. The action is to use the error category and exit code instead of literal text. Evidence: [Typer 0.29.0 notes](https://github.com/fastapi/typer/releases/tag/0.29.0) and [CLI argument regression test](../tests/test_cli.py).
+- `release-0-7-0` / `0-7-0-oauth-logs` (shared, second): bug fix with no migration action. Evidence: [OAuth logging fix](https://github.com/en-ver/marketing-toolbox/commit/3850475) and [OAuth tests](../tests/test_oauth.py).
+
 ## Reconstruction limits
 
 These retrospective notes were reconstructed from source, documentation, and test assertions. Original release notes, PyPI publication dates, and historical test results were not verified. Tag dates are not publication dates.

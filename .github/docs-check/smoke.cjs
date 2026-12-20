@@ -10,9 +10,10 @@ const origin = 'http://127.0.0.1:8765';
 const baseline = JSON.parse(fs.readFileSync('/tools/baseline.json', 'utf8'));
 assert.equal(baseline.length, 8);
 const routes = [...baseline.map(x => x.route), '/changelog/'];
-const releaseAnchors = ['release-0-6-0','release-0-5-1','release-0-5-0','release-0-4-0','release-0-3-1','release-0-3-0','release-0-2-0','release-0-1-0'];
+const releaseAnchors = ['release-0-7-0','release-0-6-0','release-0-5-1','release-0-5-0','release-0-4-0','release-0-3-1','release-0-3-0','release-0-2-0','release-0-1-0'];
 // Independent readable-content witnesses, not runtime records or comment IDs.
 const releaseWitnesses = [
+  'Typer 0.29.5 changes validation messages.',
   'Supply canonical, unescaped resource IDs.',
   'All three tools share a per-user lock.',
   'Stop invoking accounts containers combine and accounts containers move-tag-id.',
@@ -24,6 +25,7 @@ const releaseWitnesses = [
 ];
 // Independent warning/limit witnesses in the same release order, in both JS modes.
 const releaseWarnings = [
+  'use the JSON category invalid_arguments and exit code 2',
   'Inspect GTM state before retrying a mutation',
   'Compatibility review is incomplete. Migration impact for existing custom profiles remains uncertain.',
   'This CLI provides no replacement.',
@@ -68,7 +70,7 @@ async function waitForRouteContent(page, route) {
   }
 }
 async function assertNativeReleases(page) {
-  assert.equal(await page.locator('.vp-doc h2').count(), 8);
+  assert.equal(await page.locator('.vp-doc h2').count(), releaseAnchors.length);
   for (const [index, id] of releaseAnchors.entries()) {
     const heading = page.locator(`h2[id="${id}"]`);
     assert.equal(await heading.count(), 1);
