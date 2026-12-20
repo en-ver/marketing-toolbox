@@ -12,6 +12,20 @@ A tool heading identifies that launcher and `marketing-toolbox`. Shared changes 
 
 These retrospective notes were reconstructed from source, documentation, and test assertions. Original release notes, PyPI publication dates, and historical test results were not verified. Dates for 0.2.0 through 0.6.0 are tag dates, not verified publication dates. The 0.3.0 date uses the tag's recorded +03:00 offset. The untagged 0.1.0 date is the initial source commit date. Its interval also includes September 24 packaging work, not a claim that everything shipped on September 23. [Historical provenance](https://github.com/en-ver/marketing-toolbox/blob/main/docs/changelog-provenance.md) retains the original records and date bases.
 
+## 0.7.0 {#release-0-7-0}
+
+2026-12-20
+
+This release updates the Python libraries used by all three commands.
+
+### Shared changes
+
+<!-- change-id: 0-7-0-cli-validation -->
+- Breaking: If your scripts match the text of argument errors, use the JSON category `invalid_arguments` and exit code `2` instead. Typer 0.29.5 changes validation messages. For example, the error for a noninteger `--page-size` no longer quotes the invalid value. Help text and layout can also differ.
+
+<!-- change-id: 0-7-0-oauth-logs -->
+- The browser login flow suppresses debug logs that can expose OAuth credentials.
+
 ## 0.6.0 {#release-0-6-0}
 
 2026-10-07

@@ -69,30 +69,30 @@ def test_build_and_development_dependencies_match_approved_refresh() -> None:
         with project["manifest"].open("rb") as manifest:
             metadata = tomllib.load(manifest)
         assert metadata["build-system"] == {
-            "requires": ["hatchling==1.32.4"],
+            "requires": ["hatchling==1.33.0"],
             "build-backend": "hatchling.build",
         }
 
     with (ROOT / "pyproject.toml").open("rb") as manifest:
         metadata = tomllib.load(manifest)
     assert metadata["dependency-groups"] == {
-        "build": ["hatchling==1.32.4"],
+        "build": ["hatchling==1.33.0"],
         "dev": [
-            "mypy==2.4.0",
-            "pytest==9.1.1",
-            "pyyaml==6.0.3",
-            "ruff==0.16.10",
+            "mypy==2.5.0",
+            "pytest==9.2.0",
+            "pyyaml==6.0.5",
+            "ruff==0.17.8",
             "types-protobuf>=7.34.1.20260518",
         ],
     }
     for distribution, version in {
-        "hatchling": "1.32.4",
-        "mypy": "2.4.0",
-        "ruff": "0.16.10",
-        "types-protobuf": "7.35.1.20260906",
-        "librt": "0.16.0",
-        "ast-serialize": "0.12.1",
-        "tomlkit": "0.15.1",
+        "hatchling": "1.33.0",
+        "mypy": "2.5.0",
+        "ruff": "0.17.8",
+        "types-protobuf": "7.37.0.20261218",
+        "librt": "0.17.0",
+        "ast-serialize": "0.13.1",
+        "tomlkit": "0.15.3",
     }.items():
         assert importlib.metadata.version(distribution) == version
 
@@ -165,7 +165,8 @@ def test_core_sdist_excludes_release_output_directories(tmp_path: Path) -> None:
         check=False,
     )
     assert result.returncode == 0, result.stderr
-    with tarfile.open(next(artifacts.glob("*.tar.gz"))) as archive:
+    sdist = next(artifacts.glob("*.tar.gz"))
+    with tarfile.open(sdist) as archive:
         files = {
             member.name.partition("/")[2]
             for member in archive.getmembers()
@@ -179,7 +180,8 @@ def test_core_sdist_excludes_release_output_directories(tmp_path: Path) -> None:
         assert not set(site_files) & files
         for relative_path in required_files:
             assert relative_path in files
-            member = archive.extractfile(f"marketing_toolbox-0.6.0/{relative_path}")
+            archive_root = sdist.name.removesuffix(".tar.gz")
+            member = archive.extractfile(f"{archive_root}/{relative_path}")
             assert member is not None
             assert member.read() == (ROOT / relative_path).read_bytes()
 
@@ -213,12 +215,12 @@ def test_aliases_pin_the_exact_core_version_and_expose_expected_scripts() -> Non
     assert set(core.requires or ()) == {
         "google-analytics-admin==0.30.2",
         "google-analytics-data==0.23.3",
-        "google-api-python-client==2.201.0",
-        "google-auth[requests]==2.60.0",
-        "google-auth-oauthlib==1.5.0",
+        "google-api-python-client==2.204.1",
+        "google-auth[requests]==2.63.7",
+        "google-auth-oauthlib==1.6.0",
         "jsonschema==4.26.0",
         "keyring==25.7.0",
-        "typer==0.27.3",
+        "typer==0.29.5",
     }
 
     for distribution, project in PROJECTS.items():
@@ -457,8 +459,9 @@ def test_release_workflow_validates_tag_versions_and_publishes_once() -> None:
     assert verify_tag["if"] == "github.event_name == 'push'"
     verify_script = cast(str, verify_tag["run"])
 
+    version = _project_metadata("marketing-toolbox")["version"]
     valid = _run_workflow_script(
-        verify_script, cwd=ROOT, environment={"RELEASE_TAG": "v0.6.0"}
+        verify_script, cwd=ROOT, environment={"RELEASE_TAG": f"v{version}"}
     )
     assert valid.returncode == 0, valid.stderr
     for tag in ("0.5.0", "v", "v0.2.0", "v0.5.2"):
